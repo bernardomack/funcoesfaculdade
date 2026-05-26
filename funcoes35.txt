@@ -1,0 +1,106 @@
+#include <stdio.h>
+
+int meuStrlen(char s[]);
+int meuStrcmp(char s1[], char s2[]);
+void meuStrncpy(char destino[], char origem[], int n);
+void meuStrcat(char destino[], char origem[]);
+void meuStrnd(char texto[], char palavra[]);
+
+int main() {
+
+    char s1[100] = "banana";
+    char s2[100] = "banana";
+    char destino[200] = "Oi ";
+    char copia[100];
+
+    printf("Tamanho: %d\n", meuStrlen(s1));
+
+    printf("Comparacao: %d\n", meuStrcmp(s1, s2));
+
+    meuStrncpy(copia, s1, 3);
+    printf("Copia: %s\n", copia);
+
+    meuStrcat(destino, s1);
+    printf("Concatenacao: %s\n", destino);
+
+    meuStrnd("banana banana", "ana");
+
+    return 0;
+}
+
+int meuStrlen(char s[]) {
+    int i = 0;
+
+    while(s[i] != '\0') {
+        i++;
+    }
+
+    return i;
+}
+
+int meuStrcmp(char s1[], char s2[]) {
+    int i = 0;
+
+    while(s1[i] != '\0' || s2[i] != '\0') {
+
+        if(s1[i] != s2[i]) {
+            return 0;
+        }
+
+        i++;
+    }
+
+    return 1;
+}
+
+void meuStrncpy(char destino[], char origem[], int n) {
+
+    int i;
+
+    for(i = 0; i < n && origem[i] != '\0'; i++) {
+        destino[i] = origem[i];
+    }
+
+    destino[i] = '\0';
+}
+
+void meuStrcat(char destino[], char origem[]) {
+
+    int i = 0;
+    int j = 0;
+
+    while(destino[i] != '\0') {
+        i++;
+    }
+
+    while(origem[j] != '\0') {
+        destino[i] = origem[j];
+        i++;
+        j++;
+    }
+
+    destino[i] = '\0';
+}
+
+void meuStrnd(char texto[], char palavra[]) {
+
+    int tamTexto = meuStrlen(texto);
+    int tamPalavra = meuStrlen(palavra);
+
+    for(int i = 0; i <= tamTexto - tamPalavra; i++) {
+
+        int igual = 1;
+
+        for(int j = 0; j < tamPalavra; j++) {
+
+            if(texto[i + j] != palavra[j]) {
+                igual = 0;
+                break;
+            }
+        }
+
+        if(igual) {
+            printf("Encontrado na posicao %d\n", i);
+        }
+    }
+}
